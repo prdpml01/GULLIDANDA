@@ -1189,15 +1189,7 @@ function onJoined(id, room){
   NET.leaveArmed = true; armLeaveFlag();
   specReset(); watchRoom();
 }
-function showGameAd() {
-  if (typeof adBreak === 'function') {
-    adBreak({
-      type: 'start',
-      name: 'retry-game',
-      adBreakDone: (info) => console.log('Ad status:', info.breakStatus)
-    });
-  }
-}
+function restartSearch(){
   var ref = NET.roomRef;
   detachRoomListeners();
   try{ if (ref){ ref.child('p2/left').set(true); ref.child('p2/left').onDisconnect().cancel(); } }catch(e){}
@@ -1206,6 +1198,15 @@ function showGameAd() {
   NET.searching = true; NET.searchStart = performance.now();
   NET.statusMsg = 'Searching for players...';
   setPhase('searching'); tryFindRoom();
+}
+function showGameAd() {
+  if (typeof adBreak === 'function') {
+    adBreak({
+      type: 'start',
+      name: 'retry-game',
+      adBreakDone: (info) => console.log('Ad status:', info.breakStatus)
+    });
+  }
 }
 function createRoom(){
   if (!NET.searching || NET.roomRef) return;
