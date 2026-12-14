@@ -2728,6 +2728,13 @@ function startSinglePlayer(level){
   initCrowd(); prepareTurn();
 }
 function startMultiPlayer(count){
+ if (typeof adBreak === 'function') {
+    adBreak({
+      type: 'start',
+      name: 'start-game',
+      adBreakDone: (info) => console.log('Ad status:', info.breakStatus)
+    });
+  }
   G.mode = 'multi'; G.level = 1;
   G.levelCleared = false;
   G.shareBonusGiven = false;
