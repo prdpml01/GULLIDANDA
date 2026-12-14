@@ -1189,15 +1189,15 @@ function onJoined(id, room){
   NET.leaveArmed = true; armLeaveFlag();
   specReset(); watchRoom();
 }
-function restartSearch(){
+function showGameAd() {
   if (typeof adBreak === 'function') {
     adBreak({
       type: 'start',
-      name: 'restart-game',
+      name: 'retry-game',
       adBreakDone: (info) => console.log('Ad status:', info.breakStatus)
     });
   }
-  
+}
   var ref = NET.roomRef;
   detachRoomListeners();
   try{ if (ref){ ref.child('p2/left').set(true); ref.child('p2/left').onDisconnect().cancel(); } }catch(e){}
