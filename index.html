@@ -2751,6 +2751,13 @@ function startMultiPlayer(count){
   initCrowd(); setPhase('nameEntry');
 }
 function prepareTurn(){
+  if (typeof adBreak === 'function') {
+    adBreak({
+      type: 'start',
+      name: 'start-game',
+      adBreakDone: (info) => console.log('Ad status:', info.breakStatus)
+    });
+  }
   G.score = 0; G.outs = 0; G.outcome = ''; G.outReason = '';
   G.power = 0; G.powerDir = 1; G.shotType = 'DRIVE';
   G.banner = ''; G.bannerTimer = 0;
