@@ -20,14 +20,16 @@
   }
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-386004754" crossorigin="anonymous"></script>
-  <script>
-    window.adsbygoogle = window.adsbygoogle || [];
-    var adBreak = adConfig = function(o) {adsbygoogle.push(o);}
-  adConfig({
-    preloadAdBreaks: 'on',
-    onReady: () => {
-      console.log('Ad API Ready!');
-    }
+<script>
+  window.adsbygoogle = window.adsbygoogle || [];
+  var adBreak = adConfig = function(o) {adsbygoogle.push(o);}
+  window.addEventListener('load', function() {
+    adConfig({
+      preloadAdBreaks: 'on',
+      onReady: () => {
+        console.log('Ad API Ready!');
+      }
+    });
   });
   </script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
