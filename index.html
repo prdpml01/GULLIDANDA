@@ -1980,39 +1980,23 @@ function hapticCoin(){ vibrate([20, 20, 20]); }
 function hapticButton(){ vibrate(15); }
 
 var AD = { overlay: document.getElementById('adOverlay'), timer: document.getElementById('adTimer'), skipBtn: document.getElementById('adSkipBtn'), interval: null, onComplete: null, duration: 5 };
-function showRewardedAd(rewardLabel, onComplete){
-  AD.onComplete = onComplete;
-  AD.overlay.style.display = 'flex';
-  document.getElementById('adText').textContent = rewardLabel || 'Watch to earn reward!';
-  var sec = AD.duration;
-  AD.timer.textContent = sec;
-  AD.skipBtn.disabled = true;
-  AD.skipBtn.style.background = 'rgba(255,255,255,0.1)';
-  AD.skipBtn.style.color = 'rgba(255,255,255,0.5)';
-  AD.skipBtn.style.cursor = 'not-allowed';
-  AD.skipBtn.innerHTML = 'Skip in <span id="adSkipCount">' + sec + '</span>s';
-  clearInterval(AD.interval);
-  AD.interval = setInterval(function(){
-    sec--;
-    AD.timer.textContent = Math.max(0, sec);
-    var sc = document.getElementById('adSkipCount');
-    if (sc) sc.textContent = Math.max(0, sec);
-    if (sec <= 0){
-      clearInterval(AD.interval);
-      AD.skipBtn.disabled = false;
-      AD.skipBtn.style.background = 'linear-gradient(180deg,#8affa0,#5fbf7a)';
-      AD.skipBtn.style.color = '#0d2a14';
-      AD.skipBtn.style.cursor = 'pointer';
-      AD.skipBtn.innerHTML = '✅ CLAIM REWARD';
-      AD.skipBtn.onclick = function(){
-        AD.overlay.style.display = 'none';
-        if (AD.onComplete) AD.onComplete();
-        AD.onComplete = null;
-      };
+function pauseForAd(){ window.gdAdPaused = true; if (actx) actx.suspend(); }
+function resumeAfterAd(){ window.gdAdPaused = false; if (actx) actx.resume(); }
+function showRewardedAd(name, onComplete){
+  adBreak({
+    type: 'reward', name: name,
+    beforeAd: pauseForAd, afterAd: resumeAfterAd,
+    beforeReward: function(showAdFn){ showAdFn(); },
+    adViewed: onComplete,
+    adDismissed: function(){},
+    adBreakDone: function(info){
+      if (info.breakStatus !== 'viewed' && info.breakStatus !== 'dismissed'){
+        G.banner = 'Ad abhi available nahi'; G.bannerTimer = 2;
+      }
     }
-  }, 1000);
+  });
 }
-function openAdRewardsMenu(){
+  function openAdRewardsMenu(){
   var menu = document.createElement('div');
   menu.style.cssText = 'position:fixed;inset:0;z-index:10009;display:flex;align-items:center;justify-content:center;background:rgba(5,7,13,0.94);backdrop-filter:blur(8px);padding:20px;';
   menu.innerHTML = '<div style="max-width:420px;width:100%;background:linear-gradient(180deg,#1e2740,#0f1420);border:1px solid rgba(255,209,102,0.5);border-radius:20px;padding:24px;">' +
