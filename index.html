@@ -5348,7 +5348,7 @@ function updateHUD(){
 var last = performance.now(), roomJoinTried = false;
 function loop(now){
   var dt = Math.min(0.05, (now - last) / 1000); last = now; frameDt = dt;
-  update(dt); draw(); updateHUD();
+  if (!window.gdAdPaused) update(dt); draw(); updateHUD();
   if (!roomJoinTried && G.phase === 'menu'){
     roomJoinTried = true;
     try { if (new URLSearchParams(location.search).get('room')) startOnlineMatchmaking(); } catch(e){}
