@@ -2705,13 +2705,6 @@ function buildFielders(){
   }
 }
 function startSinglePlayer(level){
-  if (typeof adBreak === 'function') {
-    adBreak({
-      type: 'start',
-      name: 'start-game',
-      adBreakDone: (info) => console.log('Ad status:', info.breakStatus)
-    });
-  }
   level = Math.max(1, Math.floor(level));
   if (level > ACCOUNT.highestUnlockedLevel && !G.levelCleared){
     G.banner = 'LOCKED!'; G.bannerTimer = 2.2; beep(200, 0.2, 'sawtooth', 0.10); return;
@@ -2729,13 +2722,6 @@ function startSinglePlayer(level){
   initCrowd(); prepareTurn();
 }
 function startMultiPlayer(count){
- if (typeof adBreak === 'function') {
-    adBreak({
-      type: 'start',
-      name: 'start-game',
-      adBreakDone: (info) => console.log('Ad status:', info.breakStatus)
-    });
-  }
   G.mode = 'multi'; G.level = 1;
   G.levelCleared = false;
   G.shareBonusGiven = false;
