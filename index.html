@@ -1184,6 +1184,12 @@ function onJoined(id, room){
   specReset(); watchRoom();
 }
 function restartSearch(){
+  if (typeof adBreak === 'function') {
+    adBreak({
+      type: 'start', 
+      name: 'restart-game'
+    });
+  }
   var ref = NET.roomRef;
   detachRoomListeners();
   try{ if (ref){ ref.child('p2/left').set(true); ref.child('p2/left').onDisconnect().cancel(); } }catch(e){}
